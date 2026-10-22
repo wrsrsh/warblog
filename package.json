@@ -7,14 +7,16 @@
   "scripts": {
     "build": "node build.mjs production",
     "dev": "node build.mjs",
-    "lint": "eslint main.ts"
+    "lint": "eslint main.ts",
+    "postinstall": "node scripts/apply-security-patches.cjs",
+    "test:security": "node scripts/apply-security-patches.cjs --verify"
   },
   "devDependencies": {
     "@types/bun": "latest",
     "@types/electron": "^1.6.12",
     "@typescript-eslint/eslint-plugin": "^8.56.0",
     "@typescript-eslint/parser": "^8.56.0",
-    "esbuild": "^0.27.3",
+    "esbuild": "^0.28.2",
     "eslint": "^9.39.2",
     "eslint-plugin-obsidianmd": "^0.1.9"
   },
@@ -24,7 +26,11 @@
   "dependencies": {
     "gray-matter": "^4.0.3",
     "obsidian": "^1.12.0",
-    "simple-git": "^3.31.1",
+    "simple-git": "^4.0.1",
     "zod": "^4.3.6"
+  },
+  "packageManager": "npm@11.19.1",
+  "overrides": {
+    "moment@2.29.4": "^2.31.0"
   }
 }

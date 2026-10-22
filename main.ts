@@ -10,7 +10,7 @@ import {
   Modal,
   FileSystemAdapter,
 } from "obsidian";
-import simpleGit, { SimpleGit } from "simple-git";
+import { simpleGit, type SimpleGit } from "simple-git";
 import { z } from "zod";
 import matter from "gray-matter";
 
